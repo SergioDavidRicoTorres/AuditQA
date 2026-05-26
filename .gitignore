@@ -1,0 +1,11 @@
+.env
+.env.tmp
+.auditqa_session
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+*.egg-info/
+.venv/
+docs/
+.claude/

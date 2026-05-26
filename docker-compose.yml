@@ -1,0 +1,17 @@
+services:
+  auditqa:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Drop PDFs into ./docs on the host; the API receives them as /app/docs/<file>.
+      - ./docs:/app/docs
+    healthcheck:
+      # Hits the auto-generated OpenAPI UI — proves uvicorn and all imports are healthy.
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
